@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festify - Event Management</title>
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+  <div class="header-top">
+    <span><strong>We Celebrate With You!</strong></span>
+    <span>Call Us 📞 03072945958</span>
+  </div>
+
+  <header>
+    <!--<img src="{% static 'core/logo.png' %}" alt="Festify Logo" style="height: 125px;" /> -->
+    <div class="logo-container">
+      <img src="{% static 'core/logo.png' %}" alt="Festify Logo" class="logo-img" />
+      <span class="logo-text">FESTIFY</span>
+    </div>
+
+    
+
+    <nav class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+      <a href="{% url 'booking' %}">Booking</a>
+      {% if request.session.account_type == 'user' %}
+  <div class="profile-dropdown">
+    <button class="profile-btn">👤 Account ▾</button>
+    <div class="dropdown-content">
+      <a href="{% url 'my_bookings' %}">My Bookings</a>      
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+{% elif request.session.account_type == 'admin' %}
+  <div class="profile-dropdown">
+    <button class="profile-btn">🛠 Admin ▾</button>
+    <div class="dropdown-content">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+{% else %}
+  <a href="{% url 'login' %}">Login/Signup</a>
+{% endif %}
+
+    </nav>
+  </header>
+
+  <div class="slideshow">
+    <img src="{% static 'core/mainslide.jpg' %}" alt="Event Slide" />
+  </div>
+
+  <section id="services" class="services">
+    <h2>We’ll make your next celebration very special!</h2>
+    <div class="services-container">
+      <div class="service-box">
+        <img src="{% static 'core/AudioVideo.png' %}" alt="Audio/Video" style="width:100%; height:auto">
+        <p><strong>Audio/Video</strong></p>
+      </div>
+      <div class="service-box">
+        <img src="{% static 'core/Stage Fabrication.png' %}" alt="Stage Fabrication" style="width:100%; height:auto">
+        <p><strong>Stage Fabrication</strong></p>
+      </div>
+      <div class="service-box">
+        <img src="{% static 'core/Venue Branding.png' %}" alt="Venue Branding" style="width:100%; height:auto">
+        <p><strong>Venue Branding</strong></p>
+      </div>
+      <div class="service-box">
+        <img src="{% static 'core/Event Coverage.png' %}" alt="Event Coverage" style="width:100%; height:auto">
+        <p><strong>Event Coverage</strong></p>
+      </div>
+      <div class="service-box">
+        <img src="{% static 'core/Food & Catering.png' %}" alt="Food & Catering" style="width:100%; height:auto">
+        <p><strong>Food & Catering</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" class="packages">
+    <h2>Our Events Packages</h2>
+    <div class="packages-container">
+      <div class="package-box">
+        <h3>Party Package</h3>
+        <p><strong>Starting From 100,000</strong></p>
+        <p>SMD Screen: 10x20<br>Sound System: 1 pair<br>Media Wall: 20x10<br>Photography & Videography: 2 cameras</p>
+      </div>
+      <div class="package-box">
+        <h3>Corporate Package</h3>
+        <p><strong>Starting From 1,500,000</strong></p>
+        <p>SMD + Side Panels<br>Sound System: 1 pair<br>Media Wall: 20x10<br>Branded Walls<br>Roll-Up Stands, Digital Standees: 2</p>
+      </div>
+      <div class="package-box">
+        <h3>Wedding Package</h3>
+        <p><strong>Starting From 200,000</strong></p>
+        <p>Includes: Social Media Live Feed, Face Lights, Reception Desk</p>
+      </div>
+      <div class="package-box">
+        <h3>Concert Package</h3>
+        <p><strong>Starting From 300,000</strong></p>
+        <p>All-inclusive with Panelist Sofas, Tables, Hashtag Wall</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="collage">
+    <img src="{% static 'core/slide1.jpg' %}" alt="Event Photo" />
+    <img src="{% static 'core/slide2.jpg' %}" alt="Event Photo" />
+    <img src="{% static 'core/slide3.jpg' %}" alt="Event Photo" />
+    <img src="{% static 'core/slide4.jpg' %}" alt="Event Photo" />
+    <img src="{% static 'core/slide5.jpg' %}" alt="Event Photo" />
+    <img src="{% static 'core/slide6.jpg' %}" alt="Event Photo" />
+    <img src="{% static 'core/slide7.jpg' %}" alt="Event Photo" />
+
+  </section>
+
+  <footer id="contact">
+    <p>Contact us at: <a href="mailto:info@festify.com">info@festify.com</a> | Phone: 03072945958</p>
+    <p>&copy; 2025 Festify. All rights reserved.</p>
+  </footer>
+</body>
+</html>

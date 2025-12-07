@@ -1,0 +1,271 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login or Signup - Festify</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdfcf8;
+      margin: 0;
+    }
+    .header-top, footer {
+      background-color: #f2efe6;
+      padding: 1rem 2rem;
+      text-align: center;
+      color: #555;
+    }
+    header {
+      background-color: #ffffff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+    .nav-links a {
+      margin: 0 0.5rem;
+      text-decoration: none;
+      color: #555;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+    }
+    .nav-links a:hover {
+      background-color: #7a864b;
+      color: white;
+    }
+    .container {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 1rem;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      background-color: #f2efe6;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .tabs button.active {
+      background-color: #7a864b;
+      color: white;
+    }
+    form {
+      display: none;
+      flex-direction: column;
+    }
+    form.active {
+      display: flex;
+    }
+    input {
+      margin: 0.5rem 0;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button.submit {
+      background-color: #7a864b;
+      color: white;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 6px;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    button.submit:hover {
+      background-color: #667742;
+    }
+    .error {
+      color: red;
+      font-size: 0.9rem;
+    }
+    .profile-dropdown {
+        position: relative;
+        display: inline-block;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      
+      .profile-dropdown span {
+        padding: 0.4rem 0.8rem;
+        background-color: #7a864b;
+        color: white;
+        border-radius: 6px;
+      }
+      
+      .dropdown-content {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        right: 0;
+        background-color: white;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        z-index: 1;
+        border-radius: 8px;
+        margin-top: 8px;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        transition-delay: 0.3s; /* delay when hiding */
+      }
+      
+      .dropdown-content a {
+        color: #333;
+        padding: 0.8rem 1rem;
+        text-decoration: none;
+        display: block;
+        transition: 0.3s;
+      }
+      
+      .dropdown-content a:hover {
+        background-color: #f2efe6;
+      }
+      
+      .profile-dropdown:hover .dropdown-content {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s; /* show immediately */
+      }
+      
+  </style>
+</head>
+<body>
+
+  <div class="header-top">
+    <strong>We Celebrate With You!</strong> Call Us 📞 03072945958
+  </div>
+
+  <header>
+    <img src="{% static 'core/logo.png' %}" alt="Festify Logo" style="height: 125px;">
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'booking' %}">Booking</a>
+      
+        {% if request.session.account_type %}
+          <a href="{% url 'login' %}">Account</a>
+          <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+        {% if request.session.account_type == 'user' %}
+        <div class="profile-dropdown">
+          <span>👤 {{ request.session.user_email }}</span>
+          <div class="dropdown-content">
+            <a href="{% url 'my_bookings' %}">My Bookings</a>
+            <a href="{% url 'logout' %}">Logout</a>
+          </div>
+        </div>
+      {% elif request.session.account_type == 'admin' %}
+        <div class="profile-dropdown">
+          <span>🛠 {{ request.session.admin_email }}</span>
+          <div class="dropdown-content">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}">Logout</a>
+          </div>
+        </div>
+      {% else %}
+        <a href="{% url 'login' %}">Login/Signup</a>
+      {% endif %}
+              {% endif %}
+      </nav>
+      
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('loginUser')">User Login</button>
+      <button class="tab" onclick="showTab('signupUser')">User Signup</button>
+      <button class="tab" onclick="showTab('loginAdmin')">Admin Login</button>
+      <button class="tab" onclick="showTab('signupAdmin')">Admin Signup</button>
+    </div>
+
+    <!-- USER LOGIN -->
+    <form method="POST" class="active" id="loginUser">
+      {% csrf_token %}
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit" class="submit">Login as User</button>
+    </form>
+
+    <!-- USER SIGNUP -->
+    <form method="POST" id="signupUser">
+      {% csrf_token %}
+      <input type="text" name="full_name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" id="userPassword" placeholder="Password" required>
+      <input type="password" name="confirm_password" id="userConfirm" placeholder="Confirm Password" required>
+      <p class="error" id="userError"></p>
+      <button type="submit" class="submit" onclick="return validateUser()">Signup as User</button>
+    </form>
+
+    <!-- ADMIN LOGIN -->
+    <form method="POST" id="loginAdmin">
+      {% csrf_token %}
+      <input type="email" name="admin_email" placeholder="Admin Email" required>
+      <input type="password" name="admin_password" placeholder="Password" required>
+      <button type="submit" class="submit">Login as Admin</button>
+    </form>
+
+    <!-- ADMIN SIGNUP -->
+    <form method="POST" id="signupAdmin">
+      {% csrf_token %}
+      <input type="text" name="admin_name" placeholder="Admin Full Name" required>
+      <input type="email" name="admin_email" placeholder="Admin Email" required>
+      <input type="password" name="admin_pass" id="adminPassword" placeholder="Password" required>
+      <input type="password" name="admin_confirm" id="adminConfirm" placeholder="Confirm Password" required>
+      <p class="error" id="adminError"></p>
+      <button type="submit" class="submit" onclick="return validateAdmin()">Signup as Admin</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>Contact us at <a href="mailto:info@festify.com">info@festify.com</a> | Phone: 03072945958</p>
+    <p>&copy; 2025 Festify. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showTab(id) {
+      document.querySelectorAll("form").forEach(f => f.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    function validateUser() {
+      const pass = document.getElementById("userPassword").value;
+      const confirm = document.getElementById("userConfirm").value;
+      const error = document.getElementById("userError");
+
+      if (pass !== confirm) {
+        error.textContent = "Passwords do not match!";
+        return false;
+      }
+      error.textContent = "";
+      return true;
+    }
+
+    function validateAdmin() {
+      const pass = document.getElementById("adminPassword").value;
+      const confirm = document.getElementById("adminConfirm").value;
+      const error = document.getElementById("adminError");
+
+      if (pass !== confirm) {
+        error.textContent = "Passwords do not match!";
+        return false;
+      }
+      error.textContent = "";
+      return true;
+    }
+  </script>
+</body>
+</html>

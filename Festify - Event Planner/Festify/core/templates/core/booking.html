@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festify - Book Your Event</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdfcf8;
+      color: #333;
+    }
+    header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #eee;
+    }
+    .header-top {
+      background-color: #f2efe6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 2rem;
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-links a {
+      margin: 0 0.5rem;
+      text-decoration: none;
+      color: #555;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover,
+    .nav-links .active {
+      color: white;
+      background-color: #7a864b;
+    }
+    h2 {
+      text-align: center;
+      color: #568669;
+      margin-top: 2rem;
+    }
+    form {
+      max-width: 600px;
+      margin: 2rem auto;
+      background-color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 1rem 0 0.3rem;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    button {
+      background-color: #7a864b;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-top: 1.5rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #667742;
+    }
+    footer {
+      background-color: #f2efe6;
+      padding: 1rem;
+      text-align: center;
+      color: #666;
+      margin-top: 3rem;
+    }
+    .profile-dropdown {
+        position: relative;
+        display: inline-block;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      
+      .profile-dropdown span {
+        padding: 0.4rem 0.8rem;
+        background-color: #7a864b;
+        color: white;
+        border-radius: 6px;
+      }
+      
+      .dropdown-content {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        right: 0;
+        background-color: white;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        z-index: 1;
+        border-radius: 8px;
+        margin-top: 8px;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        transition-delay: 0.3s; /* delay when hiding */
+      }
+      
+      .dropdown-content a {
+        color: #333;
+        padding: 0.8rem 1rem;
+        text-decoration: none;
+        display: block;
+        transition: 0.3s;
+      }
+      
+      .dropdown-content a:hover {
+        background-color: #f2efe6;
+      }
+      
+      .profile-dropdown:hover .dropdown-content {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s; /* show immediately */
+      }
+      
+  </style>
+</head>
+<body>
+  <div class="header-top">
+    <span><strong>We Celebrate With You!</strong></span>
+    <span>Call Us 📞 03072945958</span>
+  </div>
+
+  <header>
+    <img src="{% static 'core/logo.png' %}" alt="Festify Logo" style="height: 125px;" />
+    <nav class="nav-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'booking' %}" class="active">Booking</a>
+      {% if request.session.account_type == 'user' %}
+  <div class="profile-dropdown">
+    <button class="profile-btn">👤 Account ▾</button>
+    <div class="dropdown-content">
+      <a href="{% url 'my_bookings' %}">My Bookings</a>
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+{% elif request.session.account_type == 'admin' %}
+  <div class="profile-dropdown">
+    <button class="profile-btn">🛠 Admin ▾</button>
+    <div class="dropdown-content">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+{% else %}
+  <a href="{% url 'login' %}">Login/Signup</a>
+{% endif %}
+
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <h2>Book Your Event</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    <label for="name">Full Name *</label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="email">Email *</label>
+    <input type="email" name="email" id="email" required>
+
+    <label for="contact">Contact Number *</label>
+    <input type="tel" name="contact" id="contact" required>
+
+    <label for="address">Address *</label>
+    <input type="text" name="address" id="address" required>
+
+    <label for="date">Event Date *</label>
+    <input type="date" name="date" id="date" required>
+
+    <label for="package">Select Package *</label>
+    <select name="package" id="package" required>
+      <option value="">-- Choose a Package --</option>
+      <option value="Corporate">Corporate</option>
+      <option value="Wedding">Wedding</option>
+      <option value="Party">Party</option>
+      <option value="Concert">Concert</option>
+    </select>
+
+    <label for="message">Additional Message</label>
+    <textarea name="message" id="message" placeholder="Optional notes or special requests"></textarea>
+
+    <button type="submit">Submit Booking</button>
+  </form>
+
+  <footer id="contact">
+    <p>Contact us at: <a href="mailto:info@festify.com">info@festify.com</a> | Phone: 03072945958</p>
+    <p>&copy; 2025 Festify. All rights reserved.</p>
+  </footer>
+  {% if success %}
+<script>
+  window.onload = function() {
+    alert("🎉 Booking Confirmed!\n\nThank you for choosing Festify!\nOur team will be in contact with you shortly.");
+
+    // Redirect to homepage after 2 seconds
+    setTimeout(function() {
+      window.location.href = "{% url 'home' %}";
+    }, 2000);
+  };
+</script>
+{% endif %}
+
+</body>
+</html>
